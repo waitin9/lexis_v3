@@ -639,6 +639,7 @@
 <script>
 (function() {
   const originalTheme = "{{ user_theme|default:'deep-space' }}";
+  const originalThemeStyle = document.body.getAttribute('data-theme-style') || 'dark';
   const triggers = document.querySelectorAll('.theme-preview-trigger');
   const previewBar = document.getElementById('theme-preview-bar');
   const previewTitle = document.getElementById('preview-theme-title');
@@ -659,8 +660,10 @@
       const themeId = t.getAttribute('data-theme-id');
       const themeName = t.getAttribute('data-theme-name');
       
-      // 切換 body 的主題屬性
+      // 切換 body 的主題屬性與風格屬性
       document.body.setAttribute('data-theme', themeId);
+      const isLight = ['light-mode', 'candy'].includes(themeId);
+      document.body.setAttribute('data-theme-style', isLight ? 'light' : 'dark');
       
       // 更新預覽列
       if (previewTitle) previewTitle.textContent = themeName;
@@ -676,8 +679,9 @@
 
   if (closeBtn) {
     closeBtn.addEventListener('click', function() {
-      // 還原主題
+      // 還原主題與風格屬性
       document.body.setAttribute('data-theme', originalTheme);
+      document.body.setAttribute('data-theme-style', originalThemeStyle);
       if (previewBar) previewBar.style.display = 'none';
       window.showToast('已還原為您的設定主題。', 'success');
     });

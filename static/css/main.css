@@ -14,8 +14,8 @@
   --border-focus: rgba(255, 255, 255, 0.15);
 
   --text-primary:   #ffffff;
-  --text-secondary: #a1a1a6;
-  --text-muted:     #6e6e73;
+  --text-secondary: #d1d1d6;
+  --text-muted:     #9e9e9e;
 
   --accent:      #ffffff;
   --accent-dim:  rgba(255, 255, 255, 0.1);
@@ -46,7 +46,7 @@
 /* ── Reset ───────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { font-size: 16px; scroll-behavior: smooth; overflow-x: hidden; }
+html { font-size: 17.5px; scroll-behavior: smooth; overflow-x: hidden; }
 
 body {
   font-family: var(--font);
@@ -112,8 +112,8 @@ input, textarea, select, button { font-family: var(--font); }
   align-items: center;
   gap: 10px;
   padding: 10px 20px;
-  color: #6e6e73;
-  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
   font-weight: 500;
   border-radius: 0;
   transition: all var(--transition);
@@ -141,7 +141,7 @@ input, textarea, select, button { font-family: var(--font); }
 
 .sidebar-section {
   padding: 16px 20px 4px;
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -383,6 +383,62 @@ textarea.form-control { resize: vertical; min-height: 80px; }
   margin-bottom: 24px;
 }
 .search-bar .form-control { flex: 1; }
+
+.alphabet-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: -10px;
+  margin-bottom: 25px;
+  padding: 12px 0;
+  border-top: 1px dashed var(--border);
+  border-bottom: 1px dashed var(--border);
+}
+
+.letter-btn {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  transition: all var(--transition);
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.letter-btn:hover {
+  color: var(--accent);
+  background: var(--accent-glow);
+  border-color: var(--accent);
+}
+
+.letter-btn.active {
+  background: var(--accent) !important;
+  color: #fff !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+body[data-theme-style="light"] .letter-btn {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+body[data-theme-style="light"] .letter-btn.active {
+  color: #ffffff !important;
+}
+
+.search-input-global {
+  border-radius: 20px !important;
+  padding: 6px 16px !important;
+  font-size: 0.9rem !important;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  transition: all var(--transition);
+}
 
 /* ── Word Cards ──────────────────────────────────────────── */
 .word-grid {
@@ -1038,11 +1094,563 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+/* 淺色系下的詞性標籤高對比度優化 (POS Badge Contrast for Light Themes) */
+body[data-theme-style="light"] .pos-badge.pos-n {
+  background: rgba(21, 101, 192, 0.08) !important;
+  color: #1565c0 !important;
+  border: 1px solid rgba(21, 101, 192, 0.2) !important;
+}
+body[data-theme-style="light"] .pos-badge.pos-v {
+  background: rgba(46, 125, 50, 0.08) !important;
+  color: #2e7d32 !important;
+  border: 1px solid rgba(46, 125, 50, 0.2) !important;
+}
+body[data-theme-style="light"] .pos-badge.pos-adj {
+  background: rgba(183, 129, 3, 0.08) !important;
+  color: #b78103 !important;
+  border: 1px solid rgba(183, 129, 3, 0.25) !important;
+}
+body[data-theme-style="light"] .pos-badge.pos-adv {
+  background: rgba(123, 31, 162, 0.08) !important;
+  color: #7b1fa2 !important;
+  border: 1px solid rgba(123, 31, 162, 0.2) !important;
+}
+body[data-theme-style="light"] .pos-badge.pos-prep,
+body[data-theme-style="light"] .pos-badge.pos-conj,
+body[data-theme-style="light"] .pos-badge.pos-pron,
+body[data-theme-style="light"] .pos-badge.pos-phrase {
+  background: rgba(0, 0, 0, 0.04) !important;
+  color: #5c5c60 !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+body[data-theme-style="light"] #phonetic-pref-select,
+body[data-theme-style="light"] #daily-target-select,
+body[data-theme-style="light"] #pronunciation-pref-select {
+  background: rgba(0, 0, 0, 0.03) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+body[data-theme-style="light"] #phonetic-pref-select option,
+body[data-theme-style="light"] #daily-target-select option,
+body[data-theme-style="light"] #pronunciation-pref-select option {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+
+
 /* ── 主題切換與配色系統 (精緻化設計) ── */
 body[data-theme="deep-space"] {
   --orb-glow-1: var(--accent);
   --orb-glow-2: var(--blue);
 }
+
+/* ☀️ 雅緻淺色系 (Light Mode) */
+body[data-theme="light-mode"] {
+  --bg:          #f4f4f7;
+  --bg-card:     rgba(255, 255, 255, 0.7);
+  --bg-hover:    rgba(0, 0, 0, 0.05);
+  --border:      rgba(0, 0, 0, 0.08);
+  --border-focus:rgba(0, 0, 0, 0.15);
+  --accent:      #6c63ff;
+  --accent-dim:  rgba(108, 99, 255, 0.15);
+  --accent-glow: rgba(108, 99, 255, 0.06);
+  --orb-glow-1:  rgba(108, 99, 255, 0.15);
+  --orb-glow-2:  rgba(0, 180, 216, 0.12);
+  --text-primary:   #000000;
+  --text-secondary: #2c2c2e;
+  --text-muted:     #5c5c60;
+
+  --card-face-bg: rgba(255, 255, 255, 0.82);
+  --card-back-bg: rgba(255, 255, 255, 0.94);
+  --card-border:  rgba(0, 0, 0, 0.06);
+  --front-word-gradient: linear-gradient(135deg, #1d1d1f 40%, #6c63ff 100%);
+  --accent-glow-color: rgba(108, 99, 255, 0.25);
+  --card-shadow: 0 15px 45px rgba(0, 0, 0, 0.05);
+
+  background: radial-gradient(circle at 50% 50%, #ffffff 0%, #e5e5ea 100%) !important;
+}
+
+/* 淺色系下的特殊微調 */
+body[data-theme-style="light"] .sidebar-link {
+  color: var(--text-secondary);
+}
+body[data-theme-style="light"] .sidebar-link:hover {
+  color: var(--accent);
+  background: var(--bg-hover);
+}
+body[data-theme-style="light"] .sidebar-link.active {
+  color: var(--accent);
+  background: rgba(108, 99, 255, 0.08);
+  border-left-color: var(--accent);
+}
+body[data-theme-style="light"] .sidebar-section {
+  color: var(--text-muted);
+}
+body[data-theme-style="light"] .topbar-brand {
+  color: var(--text-primary);
+}
+body[data-theme-style="light"] .topbar-brand span {
+  color: var(--accent);
+}
+body[data-theme-style="light"] .search-input-global {
+  background: rgba(0, 0, 0, 0.04) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  color: var(--text-primary) !important;
+}
+body[data-theme-style="light"] .search-input-global::placeholder {
+  color: var(--text-muted);
+}
+body[data-theme-style="light"] .custom-badge {
+  background: rgba(108, 99, 255, 0.06);
+  color: var(--accent);
+  border-color: rgba(108, 99, 255, 0.15);
+}
+body[data-theme-style="light"] .card {
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+}
+body[data-theme-style="light"] .stat-card {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+body[data-theme-style="light"] .word-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+body[data-theme-style="light"] .word-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 20px rgba(108, 99, 255, 0.1);
+}
+body[data-theme-style="light"] .btn-ghost {
+  background: rgba(0, 0, 0, 0.02);
+  color: var(--text-secondary);
+  border-color: var(--border);
+}
+body[data-theme-style="light"] .btn-ghost:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text-primary);
+}
+body[data-theme-style="light"] #wqv-modal {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.15);
+}
+body[data-theme-style="light"] .study-example {
+  background: rgba(0, 0, 0, 0.02);
+  color: var(--text-secondary);
+}
+body[data-theme-style="light"] .star {
+  background: var(--accent);
+  box-shadow: 0 0 3px var(--accent);
+}
+
+/* ─── 儀表板頁面 (dashboard.html) 淺色優化 ─── */
+body[data-theme-style="light"] .db-hero__title {
+  color: var(--text-primary) !important;
+}
+body[data-theme-style="light"] .academic-milestone-wrap {
+  background: rgba(0, 0, 0, 0.015) !important;
+  border: 1px solid rgba(0, 0, 0, 0.04) !important;
+}
+body[data-theme-style="light"] .academic-milestone-bar {
+  background: rgba(0, 0, 0, 0.06) !important;
+}
+body[data-theme-style="light"] .db-ring-bg {
+  stroke: rgba(0, 0, 0, 0.05) !important;
+}
+body[data-theme-style="light"] .db-hero-btn--primary {
+  background: linear-gradient(135deg, rgba(76, 175, 130, 0.12) 0%, rgba(76, 175, 130, 0.04) 100%) !important;
+  border: 1px solid rgba(76, 175, 130, 0.35) !important;
+  color: #2e7d32 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 4px 15px rgba(76,175,130,0.08) !important;
+}
+body[data-theme-style="light"] .db-hero-btn--primary:hover {
+  background: linear-gradient(135deg, rgba(76, 175, 130, 0.2) 0%, rgba(76, 175, 130, 0.08) 100%) !important;
+  border-color: rgba(76, 175, 130, 0.5) !important;
+  color: #1b5e20 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 8px 25px rgba(76,175,130,0.18) !important;
+}
+body[data-theme-style="light"] .db-hero-btn__badge {
+  background: linear-gradient(135deg, var(--green) 0%, #22a275 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255,255,255,0.3) !important;
+  box-shadow: 0 2px 6px rgba(76,175,130,0.3) !important;
+}
+body[data-theme-style="light"] .db-hero-btn--secondary {
+  background: linear-gradient(180deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.3) 100%) !important;
+  border: 1px solid rgba(0,0,0,0.08) !important;
+  color: var(--text-secondary) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.8) !important;
+}
+body[data-theme-style="light"] .db-hero-btn--secondary:hover {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(0, 0, 0, 0.15) !important;
+  color: var(--text-primary) !important;
+}
+body[data-theme-style="light"] .db-hero-btn--disabled {
+  background: rgba(0, 0, 0, 0.02) !important;
+  border: 1px dashed rgba(0,0,0,0.06) !important;
+  color: var(--text-muted) !important;
+}
+body[data-theme-style="light"] .db-stats-card {
+  background: rgba(255, 255, 255, 0.7) !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04) !important;
+}
+body[data-theme-style="light"] .db-stats-card:hover {
+  background: rgba(255, 255, 255, 0.85) !important;
+}
+body[data-theme-style="light"] .db-stats-card__icon-wrap {
+  background: rgba(0, 0, 0, 0.02) !important;
+  border: 1px solid rgba(0, 0, 0, 0.04) !important;
+}
+body[data-theme-style="light"] .db-stats-card__meta {
+  border-top: 1px solid rgba(0, 0, 0, 0.04) !important;
+}
+body[data-theme-style="light"] .db-daily-card {
+  background: rgba(255, 255, 255, 0.75) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.05) !important;
+}
+body[data-theme-style="light"] .db-daily-card:hover {
+  border-color: rgba(108, 99, 255, 0.3) !important;
+}
+body[data-theme-style="light"] .db-daily-card__word {
+  color: var(--text-primary) !important;
+}
+body[data-theme-style="light"] .db-daily-card__word:hover {
+  color: var(--accent) !important;
+}
+body[data-theme-style="light"] .db-daily-card__audio-btn {
+  background: rgba(0, 0, 0, 0.03) !important;
+  border: 1px solid rgba(0, 0, 0, 0.05) !important;
+  color: var(--text-secondary) !important;
+}
+body[data-theme-style="light"] .db-daily-card__audio-btn:hover {
+  background: rgba(108, 99, 255, 0.1) !important;
+  color: var(--accent) !important;
+  border-color: rgba(108, 99, 255, 0.3) !important;
+}
+body[data-theme-style="light"] .db-daily-card__example-box {
+  background: rgba(0, 0, 0, 0.015) !important;
+  border: 1px solid rgba(0, 0, 0, 0.03) !important;
+}
+body[data-theme-style="light"] .db-daily-card__divider-v {
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,0.06) 20%, rgba(0,0,0,0.06) 80%, transparent) !important;
+}
+body[data-theme-style="light"] .db-weekly {
+  background: rgba(255, 255, 255, 0.6) !important;
+  border: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+body[data-theme-style="light"] .db-badge-circle {
+  background: rgba(255, 255, 255, 0.6) !important;
+  border: 1px solid rgba(0, 0, 0, 0.05) !important;
+  color: var(--text-muted) !important;
+}
+body[data-theme-style="light"] .db-badge--reviewed {
+  background: rgba(76, 175, 130, 0.08) !important;
+  border-color: rgba(76, 175, 130, 0.3) !important;
+  color: #2e7d32 !important;
+}
+body[data-theme-style="light"] .db-badge-dot {
+  background: #4caf50 !important;
+}
+body[data-theme-style="light"] .db-landscape {
+  background: rgba(255, 255, 255, 0.5) !important;
+  border: 1px solid rgba(0, 0, 0, 0.04) !important;
+}
+body[data-theme-style="light"] .db-mastery-item {
+  background: rgba(255, 255, 255, 0.6) !important;
+  border: 1px solid rgba(0, 0, 0, 0.04) !important;
+}
+body[data-theme-style="light"] .db-mastery-item:hover,
+body[data-theme-style="light"] .db-mastery-item.active {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+body[data-theme-style="light"] .mountain-path {
+  opacity: 0.12 !important;
+}
+body[data-theme-style="light"] .mountain-path:hover,
+body[data-theme-style="light"] .mountain-path.active {
+  opacity: 0.75 !important;
+}
+body[data-theme-style="light"] .db-next-goal {
+  background: rgba(255, 255, 255, 0.5) !important;
+  border: 1px dashed rgba(108, 99, 255, 0.2) !important;
+}
+body[data-theme-style="light"] .db-next-goal__icon-wrap {
+  background: rgba(108, 99, 255, 0.06) !important;
+  border: 1px solid rgba(108, 99, 255, 0.15) !important;
+}
+body[data-theme-style="light"] .db-next-goal__bar {
+  background: rgba(0, 0, 0, 0.05) !important;
+}
+body[data-theme-style="light"] .db-next-goal__tag {
+  color: #5c55e6 !important;
+}
+body[data-theme-style="light"] .db-onboarding {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border: 1px solid rgba(108, 99, 255, 0.2) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04) !important;
+}
+body[data-theme-style="light"] .db-onboarding__header h3 {
+  color: #5c55e6 !important;
+}
+body[data-theme-style="light"] .db-onboarding__step {
+  background: rgba(0, 0, 0, 0.01) !important;
+  border: 1px solid rgba(0, 0, 0, 0.03) !important;
+}
+
+/* ─── 複習字卡頁面 (study_card.html) 淺色優化 ─── */
+body[data-theme-style="light"] .front-audio-btn {
+  background: rgba(0, 0, 0, 0.03) !important;
+}
+body[data-theme-style="light"] .back-example-card {
+  background: rgba(0, 0, 0, 0.02) !important;
+}
+body[data-theme-style="light"] .back-note {
+  background: rgba(232, 184, 75, 0.08) !important;
+  border: 1px solid rgba(232, 184, 75, 0.15) !important;
+  color: #b25e00 !important;
+}
+
+/* ─── 挑戰答題頁面 (challenge.html) 淺色優化 ─── */
+body[data-theme-style="light"] .challenge-card {
+  background: rgba(255, 255, 255, 0.8) !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255,255,255,0.8) !important;
+}
+body[data-theme-style="light"] .timer-track {
+  background: rgba(0, 0, 0, 0.05) !important;
+}
+body[data-theme-style="light"] .option-btn {
+  background: rgba(0, 0, 0, 0.02) !important;
+  border: 1px solid rgba(0, 0, 0, 0.05) !important;
+  color: var(--text-secondary) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8) !important;
+}
+body[data-theme-style="light"] .option-btn:hover:not(:disabled) {
+  background: rgba(108, 99, 255, 0.05) !important;
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  box-shadow: 0 4px 15px rgba(108, 99, 255, 0.06) !important;
+}
+body[data-theme-style="light"] .option-shortcut-badge {
+  background: rgba(0, 0, 0, 0.03) !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+body[data-theme-style="light"] .option-btn.correct-ans {
+  background: rgba(62, 207, 142, 0.08) !important;
+  border-color: #2e7d32 !important;
+  color: #2e7d32 !important;
+}
+body[data-theme-style="light"] .option-btn.wrong-ans {
+  background: rgba(242, 95, 95, 0.08) !important;
+  border-color: #c62828 !important;
+  color: #c62828 !important;
+}
+body[data-theme-style="light"] .question-target-word {
+  color: var(--text-primary) !important;
+  text-shadow: none !important;
+}
+body[data-theme-style="light"] .kk-badge {
+  background: rgba(0, 0, 0, 0.02) !important;
+  border: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+body[data-theme-style="light"] .context-box {
+  background: rgba(0, 0, 0, 0.015) !important;
+  border: 1px solid rgba(0, 0, 0, 0.04) !important;
+}
+body[data-theme-style="light"] .context-label {
+  background: #f4f4f7 !important;
+  border: 1px solid rgba(0, 0, 0, 0.04) !important;
+}
+body[data-theme-style="light"] .context-sentence {
+  color: var(--text-primary) !important;
+}
+body[data-theme-style="light"] .results-card {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+body[data-theme-style="light"] .result-tabs {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+body[data-theme-style="light"] .result-tab:hover:not(.active) {
+  color: var(--text-primary) !important;
+  background: rgba(0, 0, 0, 0.03) !important;
+}
+body[data-theme-style="light"] .result-tab.active {
+  color: var(--accent) !important;
+  background: rgba(108, 99, 255, 0.06) !important;
+}
+body[data-theme-style="light"] .review-item {
+  background: rgba(0, 0, 0, 0.01) !important;
+  border: 1px solid rgba(0, 0, 0, 0.04) !important;
+}
+body[data-theme-style="light"] .review-item:hover {
+  background: rgba(0, 0, 0, 0.02) !important;
+  border-color: rgba(0, 0, 0, 0.06) !important;
+}
+body[data-theme-style="light"] .review-word {
+  color: var(--text-primary) !important;
+}
+body[data-theme-style="light"] .review-item.open .review-content {
+  border-top-color: rgba(0, 0, 0, 0.04) !important;
+}
+body[data-theme-style="light"] .review-btn-accent {
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+body[data-theme-style="light"] .review-btn-accent:hover {
+  background: rgba(0, 0, 0, 0.03) !important;
+  color: var(--text-primary) !important;
+  border-color: rgba(0, 0, 0, 0.15) !important;
+}
+body[data-theme-style="light"] .reward-breakdown-box {
+  background: rgba(0, 0, 0, 0.015) !important;
+  border: 1px solid rgba(0, 0, 0, 0.04) !important;
+}
+body[data-theme-style="light"] #chest-hint-text {
+  color: var(--text-primary) !important;
+  text-shadow: none !important;
+}
+
+/* ─── 里程碑頁面 (achievements.html) 淺色優化 ─── */
+body[data-theme-style="light"] .achievements-header {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(245, 245, 250, 0.9) 100%) !important;
+  border: 1px solid rgba(108, 99, 255, 0.25) !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05), inset 0 1px 2px rgba(255, 255, 255, 0.9) !important;
+}
+body[data-theme-style="light"] .header-main-title {
+  color: var(--text-primary) !important;
+}
+body[data-theme-style="light"] .header-progress-track {
+  background: rgba(0, 0, 0, 0.05) !important;
+  border: 0.5px solid rgba(0, 0, 0, 0.02) !important;
+}
+body[data-theme-style="light"] .stat-chip {
+  background: rgba(255, 255, 255, 0.8) !important;
+  border: 1px solid rgba(0, 0, 0, 0.05) !important;
+  box-shadow: none !important;
+}
+body[data-theme-style="light"] .stat-chip:hover {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+body[data-theme-style="light"] .stat-chip strong {
+  color: var(--text-primary) !important;
+}
+body[data-theme-style="light"] .seal-text {
+  background: linear-gradient(135deg, #1d1d1f 30%, rgba(0,0,0,0.5) 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+}
+body[data-theme-style="light"] .achievement-card {
+  background: rgba(255, 255, 255, 0.7) !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.02) !important;
+}
+body[data-theme-style="light"] .achievement-card:hover {
+  border-color: rgba(108, 99, 255, 0.3) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04) !important;
+}
+body[data-theme-style="light"] .achievement-card.locked {
+  background: rgba(0, 0, 0, 0.02) !important;
+  border-color: rgba(0, 0, 0, 0.04) !important;
+}
+body[data-theme-style="light"] .achievement-icon-wrap {
+  background: rgba(0, 0, 0, 0.02) !important;
+  border: 1px solid rgba(0, 0, 0, 0.04) !important;
+}
+body[data-theme-style="light"] .progress-container {
+  background: rgba(0, 0, 0, 0.05) !important;
+}
+body[data-theme-style="light"] .preview-generic {
+  background: rgba(0, 0, 0, 0.02) !important;
+  color: rgba(0, 0, 0, 0.25) !important;
+}
+body[data-theme-style="light"] .tab-btn {
+  border: 1px solid transparent !important;
+}
+
+/* ─── 徽章與特色色彩微調 (提升對比度) ─── */
+body[data-theme-style="light"] .db-stats-badge--due {
+  color: #d81b60 !important;
+  border-color: rgba(255, 0, 127, 0.3) !important;
+}
+body[data-theme-style="light"] .db-stats-badge--pending-day {
+  color: #b25e00 !important;
+  border-color: rgba(232, 184, 75, 0.3) !important;
+}
+body[data-theme-style="light"] .db-stats-badge--vocab {
+  color: #1976d2 !important;
+  border-color: rgba(74, 158, 255, 0.3) !important;
+}
+body[data-theme-style="light"] .db-stats-badge--cleared,
+body[data-theme-style="light"] .db-stats-badge--green,
+body[data-theme-style="light"] .db-stats-badge--active {
+  color: #2e7d32 !important;
+  border-color: rgba(76, 175, 130, 0.3) !important;
+}
+body[data-theme-style="light"] .badge-collocation {
+  background: rgba(108, 99, 255, 0.08) !important;
+  color: #5c55e6 !important;
+  border-color: rgba(108, 99, 255, 0.25) !important;
+}
+body[data-theme-style="light"] .badge-confusable {
+  color: #c62828 !important;
+  border-color: rgba(242, 95, 95, 0.25) !important;
+}
+body[data-theme-style="light"] .badge-definition {
+  color: #2e7d32 !important;
+  border-color: rgba(62, 207, 142, 0.25) !important;
+}
+
+/* ─── 挑戰選擇頁面 (challenge_select.html) 淺色優化 ─── */
+body[data-theme-style="light"] .select-title {
+  background: linear-gradient(130deg, #1d1d1f 20%, var(--accent) 70%, #5c55e6 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+body[data-theme-style="light"] .mode-card {
+  background: rgba(255, 255, 255, 0.72) !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.04), inset 0 1px 2px rgba(255, 255, 255, 0.8) !important;
+}
+body[data-theme-style="light"] .mode-card:hover {
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.06), 0 0 25px var(--accent-glow-alpha) !important;
+}
+body[data-theme-style="light"] .mode-title {
+  color: var(--text-primary) !important;
+  text-shadow: none !important;
+}
+body[data-theme-style="light"] .mode-btn {
+  background: linear-gradient(135deg, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.04) 100%) !important;
+  border: 1px solid rgba(0,0,0,0.06) !important;
+  color: var(--text-secondary) !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.02) !important;
+}
+body[data-theme-style="light"] .mode-card:hover .mode-btn {
+  background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-border-alpha) 100%) !important;
+  color: #fff !important;
+  border-color: var(--accent-color) !important;
+}
+
+/* ─── 探索新詞頁面 (discover.html) 淺色優化 ─── */
+body[data-theme-style="light"] .discover-sense {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+body[data-theme-style="light"] .btn-skip:hover {
+  background: rgba(0, 0, 0, 0.04) !important;
+}
+
 
 /* 🌲 極光幻夜 (Aurora) */
 body[data-theme="aurora"] {
@@ -1056,9 +1664,9 @@ body[data-theme="aurora"] {
   --accent-glow: rgba(0, 230, 118, 0.15);
   --orb-glow-1:  #00e676;
   --orb-glow-2:  #00b0ff;
-  --text-primary:   #e0eee8;
-  --text-secondary: #8da399;
-  --text-muted:     #4d665b;
+  --text-primary:   #f0f7f4;
+  --text-secondary: #c2d1c9;
+  --text-muted:     #8aa699;
   
   --card-face-bg: rgba(16, 33, 26, 0.7);
   --card-back-bg: rgba(16, 33, 26, 0.9);
@@ -1103,9 +1711,9 @@ body[data-theme="cherry"] {
   --accent-glow: rgba(255, 64, 129, 0.2);
   --orb-glow-1:  #ff4081;
   --orb-glow-2:  #ff8da1;
-  --text-primary:   #fae6ec;
-  --text-secondary: #c49ba9;
-  --text-muted:     #7a5966;
+  --text-primary:   #fff0f4;
+  --text-secondary: #e5c9d3;
+  --text-muted:     #b38fa0;
   
   --card-face-bg: rgba(41, 26, 32, 0.8);
   --card-back-bg: rgba(41, 26, 32, 0.95);
@@ -1162,9 +1770,9 @@ body[data-theme="cyberpunk"] {
   --accent-glow: rgba(0, 229, 255, 0.25);
   --orb-glow-1:  #00e5ff;
   --orb-glow-2:  #d500f9;
-  --text-primary:   #e7e3f2;
-  --text-secondary: #9c92b5;
-  --text-muted:     #5e5478;
+  --text-primary:   #f5f2fc;
+  --text-secondary: #cfc9e5;
+  --text-muted:     #968bb3;
   
   --green: #00ff88;
   --red: #ff0055;
@@ -1227,9 +1835,9 @@ body[data-theme="zen"] {
   --accent-glow: rgba(139, 195, 74, 0.12);
   --orb-glow-1:  #8bc34a;
   --orb-glow-2:  #009688;
-  --text-primary:   #e3e6e0;
-  --text-secondary: #97a195;
-  --text-muted:     #636b60;
+  --text-primary:   #f3f5f2;
+  --text-secondary: #c8cfc7;
+  --text-muted:     #959f93;
   
   --card-face-bg: #1c1e19;
   --card-back-bg: #1f211c;
@@ -1358,104 +1966,200 @@ body[data-theme="zen"] .card-face {
    擴充主題與外觀獎勵配色系統 (精緻化設計，無過多 Emoji)
    ================================================================ */
 
-/* 🌊 深海幽光 (Abyss) */
-body[data-theme="abyss"] {
-  --bg:          #050b14;
-  --bg-card:     #0c1424;
-  --bg-hover:    #122038;
-  --border:      #1b2d4c;
-  --border-focus:#00d2ff;
-  --accent:      #00d2ff;
-  --accent-dim:  #007a99;
-  --accent-glow: rgba(0, 210, 255, 0.15);
-  --orb-glow-1:  #00d2ff;
-  --orb-glow-2:  #0055ff;
-  --text-primary:   #e1ecf7;
-  --text-secondary: #8da4be;
-  --text-muted:     #4d698c;
+/* 🌊 深海幽光 (Deep Sea) */
+body[data-theme="deep-sea"] {
+  --bg:          #030f24;
+  --bg-card:     rgba(8, 25, 52, 0.7);
+  --bg-hover:    rgba(0, 229, 255, 0.12);
+  --border:      rgba(0, 229, 255, 0.2);
+  --border-focus:#00e5ff;
+  --accent:      #00e5ff;
+  --accent-dim:  #00838f;
+  --accent-glow: rgba(0, 229, 255, 0.2);
+  --orb-glow-1:  #00e5ff;
+  --orb-glow-2:  #002699;
+  --text-primary:   #e1f5fe;
+  --text-secondary: #b3e5fc;
+  --text-muted:     #74a1ba;
   
-  --card-face-bg: rgba(12, 20, 36, 0.7);
-  --card-back-bg: rgba(12, 20, 36, 0.9);
-  --card-border:  rgba(0, 210, 255, 0.2);
-  --front-word-gradient: linear-gradient(135deg, #e1ecf7 20%, #00d2ff 100%);
-  --accent-glow-color: rgba(0, 210, 255, 0.5);
-  --card-shadow: 0 15px 40px rgba(0, 85, 255, 0.1);
-  background: #02050a;
+  --card-face-bg: rgba(8, 25, 52, 0.8);
+  --card-back-bg: rgba(6, 18, 38, 0.95);
+  --card-border:  rgba(0, 229, 255, 0.3);
+  --front-word-gradient: linear-gradient(135deg, #ffffff 20%, #00e5ff 100%);
+  --accent-glow-color: rgba(0, 229, 255, 0.6);
+  --card-shadow: 0 15px 40px rgba(0, 229, 255, 0.12);
+  background: linear-gradient(135deg, #020917 0%, #051633 100%) !important;
+}
+body[data-theme="deep-sea"]::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(0, 229, 255, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(0, 80, 255, 0.08) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -2;
+}
+body[data-theme="deep-sea"]::after {
+  content: "";
+  position: fixed;
+  bottom: -10%; left: 0; width: 100%; height: 110%;
+  background-image: url('data:image/svg+xml;utf8,<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="90" r="4" fill="%2300e5ff" opacity="0.3" filter="blur(1px)"/><circle cx="80" cy="50" r="6" fill="%230050ff" opacity="0.25" filter="blur(2px)"/><circle cx="50" cy="20" r="3" fill="%2300e5ff" opacity="0.4" filter="blur(1px)"/><circle cx="100" cy="80" r="5" fill="%2300e5ff" opacity="0.3" filter="blur(1px)"/></svg>');
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.75;
+  animation: deep-sea-float 25s linear infinite;
+}
+@keyframes deep-sea-float {
+  0% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-30px) rotate(3deg); }
+  100% { transform: translateY(0) rotate(0); }
 }
 
-/* 🌋 熔岩煉獄 (Lava) */
-body[data-theme="lava"] {
-  --bg:          #0f0707;
-  --bg-card:     #211010;
-  --bg-hover:    #2e1616;
-  --border:      #3d1f1f;
-  --border-focus:#ff5722;
-  --accent:      #ff5722;
-  --accent-dim:  #b73a11;
-  --accent-glow: rgba(255, 87, 34, 0.15);
-  --orb-glow-1:  #ff5722;
-  --orb-glow-2:  #ff9800;
-  --text-primary:   #fcebe6;
-  --text-secondary: #c29d93;
-  --text-muted:     #7a5a51;
+/* 🍬 甜蜜像素 (Candy) */
+body[data-theme="candy"] {
+  --bg:          #fdf5f8;
+  --bg-card:     rgba(255, 255, 255, 0.75);
+  --bg-hover:    rgba(255, 105, 180, 0.08);
+  --border:      rgba(244, 143, 177, 0.25);
+  --border-focus:#e91e63;
+  --accent:      #e91e63;
+  --accent-dim:  rgba(233, 30, 99, 0.15);
+  --accent-glow: rgba(233, 30, 99, 0.06);
+  --orb-glow-1:  #f48fb1;
+  --orb-glow-2:  #ce93d8;
+  --text-primary:   #4a148c;
+  --text-secondary: #6a1b9a;
+  --text-muted:     #8e24aa;
   
-  --card-face-bg: rgba(33, 16, 16, 0.7);
-  --card-back-bg: rgba(33, 16, 16, 0.9);
-  --card-border:  rgba(255, 87, 34, 0.25);
-  --front-word-gradient: linear-gradient(135deg, #fcebe6 20%, #ff5722 100%);
-  --accent-glow-color: rgba(255, 87, 34, 0.5);
-  --card-shadow: 0 15px 40px rgba(255, 87, 34, 0.12);
-  background: #070303;
+  --card-face-bg: rgba(255, 255, 255, 0.82);
+  --card-back-bg: rgba(255, 255, 255, 0.94);
+  --card-border:  rgba(244, 143, 177, 0.3);
+  --front-word-gradient: linear-gradient(135deg, #8e24aa 30%, #e91e63 100%);
+  --accent-glow-color: rgba(244, 143, 177, 0.5);
+  --card-shadow: 0 12px 35px rgba(244, 143, 177, 0.15);
+  background: linear-gradient(135deg, #fff2f6 0%, #f3e5f5 100%) !important;
+}
+body[data-theme="candy"]::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image: 
+    radial-gradient(circle at 10% 30%, rgba(224, 64, 251, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 90% 70%, rgba(255, 141, 161, 0.08) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: -2;
+}
+body[data-theme="candy"]::after {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image: url('data:image/svg+xml;utf8,<svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="20" r="1.5" fill="%23ff8da1" opacity="0.6"/><circle cx="50" cy="30" r="2" fill="%23e040fb" opacity="0.5"/><circle cx="30" cy="65" r="2.5" fill="%23ff8da1" opacity="0.4"/><circle cx="70" cy="15" r="1" fill="%23e040fb" opacity="0.7"/></svg>');
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.8;
+  animation: candy-float 22s ease-in-out infinite alternate;
+}
+@keyframes candy-float {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-1%, 2%) scale(1.05); }
+  100% { transform: translate(1%, -1%) scale(0.98); }
 }
 
-/* 👑 璀璨黃金 (Gold) */
-body[data-theme="gold"] {
-  --bg:          #120e09;
-  --bg-card:     #211a10;
-  --bg-hover:    #2d2315;
-  --border:      #3b2f1c;
+/* 🌲 魔法森林 (Forest) */
+body[data-theme="forest"] {
+  --bg:          #0a1c14;
+  --bg-card:     rgba(14, 38, 28, 0.7);
+  --bg-hover:    rgba(52, 211, 153, 0.12);
+  --border:      rgba(52, 211, 153, 0.2);
+  --border-focus:#00e676;
+  --accent:      #00e676;
+  --accent-dim:  #00793b;
+  --accent-glow: rgba(0, 230, 118, 0.15);
+  --orb-glow-1:  #00e676;
+  --orb-glow-2:  #8bc34a;
+  --text-primary:   #e8f7f0;
+  --text-secondary: #a8cfbc;
+  --text-muted:     #78a68e;
+  
+  --card-face-bg: rgba(14, 38, 28, 0.8);
+  --card-back-bg: rgba(10, 28, 20, 0.95);
+  --card-border:  rgba(0, 230, 118, 0.3);
+  --front-word-gradient: linear-gradient(135deg, #e8f7f0 20%, #00e676 100%);
+  --accent-glow-color: rgba(0, 230, 118, 0.6);
+  --card-shadow: 0 15px 40px rgba(0, 230, 118, 0.12);
+  background: linear-gradient(135deg, #061911 0%, #0b261a 100%) !important;
+}
+body[data-theme="forest"]::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(0, 230, 118, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(139, 195, 74, 0.08) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: -2;
+}
+body[data-theme="forest"]::after {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><filter id="glow"><feGaussianBlur stdDeviation="1"/></filter><circle cx="15" cy="25" r="1.5" fill="%2300e676" opacity="0.6" filter="url(%23glow)"/><circle cx="65" cy="45" r="2" fill="%238bc34a" opacity="0.8" filter="url(%23glow)"/><circle cx="45" cy="85" r="1" fill="%2300e676" opacity="0.5" filter="url(%23glow)"/><circle cx="85" cy="15" r="2.5" fill="%238bc34a" opacity="0.7" filter="url(%23glow)"/></svg>');
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.85;
+  animation: forest-glimmer 20s ease-in-out infinite alternate;
+}
+@keyframes forest-glimmer {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.5; }
+  50% { transform: translate(2%, -3%) scale(1.1); opacity: 0.9; }
+  100% { transform: translate(-1%, 2%) scale(1.05); opacity: 0.6; }
+}
+
+/* 👾 復古電玩城 (Arcade) */
+body[data-theme="arcade"] {
+  --bg:          #050508;
+  --bg-card:     rgba(12, 12, 20, 0.8);
+  --bg-hover:    rgba(255, 235, 59, 0.12);
+  --border:      rgba(255, 0, 127, 0.35);
   --border-focus:#ffd700;
-  --accent:      #ffd700;
-  --accent-dim:  #b89000;
-  --accent-glow: rgba(255, 215, 0, 0.15);
-  --orb-glow-1:  #ffd700;
-  --orb-glow-2:  #ff8c00;
-  --text-primary:   #fcf6e8;
-  --text-secondary: #c7b599;
-  --text-muted:     #80705a;
+  --accent:      #ff007f;
+  --accent-dim:  #bf005f;
+  --accent-glow: rgba(255, 0, 127, 0.2);
+  --orb-glow-1:  #ff007f;
+  --orb-glow-2:  #00f2fe;
+  --text-primary:   #ffffff;
+  --text-secondary: #ffd54f;
+  --text-muted:     #a1887f;
   
-  --card-face-bg: rgba(33, 26, 16, 0.7);
-  --card-back-bg: rgba(33, 26, 16, 0.9);
-  --card-border:  rgba(255, 215, 0, 0.25);
-  --front-word-gradient: linear-gradient(135deg, #fcf6e8 20%, #ffd700 100%);
-  --accent-glow-color: rgba(255, 215, 0, 0.5);
-  --card-shadow: 0 15px 40px rgba(255, 215, 0, 0.12);
-  background: #0a0805;
+  --card-face-bg: rgba(12, 12, 20, 0.85);
+  --card-back-bg: rgba(8, 8, 14, 0.98);
+  --card-border:  rgba(255, 0, 127, 0.4);
+  --front-word-gradient: linear-gradient(90deg, #ff007f 0%, #ffd700 100%);
+  --accent-glow-color: #00f2fe;
+  --card-shadow: 0 12px 30px rgba(255, 0, 127, 0.2), inset 0 0 10px rgba(0, 242, 254, 0.1);
+  background: #030305 !important;
 }
-
-/* 💎 鑽石星辰 (Diamond) */
-body[data-theme="diamond"] {
-  --bg:          #0e1216;
-  --bg-card:     #161c24;
-  --bg-hover:    #202934;
-  --border:      #2c3947;
-  --border-focus:#b9f2ff;
-  --accent:      #b9f2ff;
-  --accent-dim:  #689ea8;
-  --accent-glow: rgba(185, 242, 255, 0.15);
-  --orb-glow-1:  #b9f2ff;
-  --orb-glow-2:  #00e5ff;
-  --text-primary:   #ebf8fc;
-  --text-secondary: #9db2ba;
-  --text-muted:     #63757d;
-  
-  --card-face-bg: rgba(22, 28, 36, 0.7);
-  --card-back-bg: rgba(22, 28, 36, 0.9);
-  --card-border:  rgba(185, 242, 255, 0.25);
-  --front-word-gradient: linear-gradient(135deg, #ebf8fc 20%, #b9f2ff 100%);
-  --accent-glow-color: rgba(185, 242, 255, 0.5);
-  --card-shadow: 0 15px 40px rgba(185, 242, 255, 0.1);
-  background: #080b0d;
+body[data-theme="arcade"]::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: 
+    linear-gradient(rgba(255, 0, 127, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 0, 127, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: -2;
+}
+body[data-theme="arcade"]::after {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image: 
+    radial-gradient(ellipse at 50% 10%, rgba(255, 0, 127, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 90%, rgba(0, 242, 254, 0.12) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: -1;
 }
 
 /* ── 新卡片流光邊框 (Card Border Styles) ────────────────────────── */

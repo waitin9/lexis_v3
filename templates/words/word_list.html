@@ -13,11 +13,22 @@
 <form method="get" class="search-bar">
   <input type="text" name="q" class="form-control" placeholder="搜尋單字或中文..."
          value="{{ query }}" id="search-input" />
+  {% if current_letter %}
+  <input type="hidden" name="letter" value="{{ current_letter }}" />
+  {% endif %}
   <button type="submit" class="btn btn-primary">搜尋</button>
-  {% if query %}
+  {% if query or current_letter %}
   <a href="{% url 'words:list' %}" class="btn btn-ghost">清除</a>
   {% endif %}
 </form>
+
+<div class="alphabet-filter">
+  <a href="?{% if query %}q={{ query }}{% endif %}" class="letter-btn {% if not current_letter %}active{% endif %}">全部</a>
+  {% for char in alphabet %}
+    <a href="?letter={{ char }}{% if query %}&q={{ query }}{% endif %}" class="letter-btn {% if current_letter == char %}active{% endif %}">{{ char }}</a>
+  {% endfor %}
+</div>
+
 
 {% if page_obj %}
 <div class="word-grid">
@@ -64,11 +75,11 @@
 {% if page_obj.has_other_pages %}
 <div style="display: flex; justify-content: center; margin-top: 30px; gap: 10px; margin-bottom: 20px;">
   {% if page_obj.has_previous %}
-    <a href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}" class="btn btn-ghost btn-sm">上一頁</a>
+    <a href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}{% if current_letter %}&letter={{ current_letter }}{% endif %}" class="btn btn-ghost btn-sm">上一頁</a>
   {% endif %}
   <span style="color: var(--text-secondary); line-height: 32px; font-size: 0.9rem;">第 {{ page_obj.number }} / {{ page_obj.paginator.num_pages }} 頁</span>
   {% if page_obj.has_next %}
-    <a href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}" class="btn btn-ghost btn-sm">下一頁</a>
+    <a href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}{% if current_letter %}&letter={{ current_letter }}{% endif %}" class="btn btn-ghost btn-sm">下一頁</a>
   {% endif %}
 </div>
 {% endif %}

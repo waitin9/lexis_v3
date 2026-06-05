@@ -715,6 +715,23 @@
   .badge-item.locked .badge-pixel-art {
     filter: grayscale(100%) opacity(0.3);
   }
+
+  /* 金幣購買解鎖按鈕專屬樣式 (顯著黃金色彩) */
+  .theme-purchase-btn {
+    background: linear-gradient(135deg, #ffd700 0%, #ffa500 100%) !important;
+    color: #0c1b14 !important;
+    border: none !important;
+    font-weight: 800 !important;
+    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.25) !important;
+    text-shadow: none !important;
+  }
+
+  .theme-purchase-btn:hover:not(:disabled),
+  .btn-cosmetic-buy:hover:not(:disabled) {
+    background: linear-gradient(135deg, #ffe033 0%, #ffb300 100%) !important;
+    box-shadow: 0 6px 18px rgba(255, 215, 0, 0.45) !important;
+    transform: translateY(-1px) !important;
+  }
 </style>
 {% endblock %}
 
@@ -774,8 +791,14 @@
             <div class="theme-meta">
               <div class="theme-name">
                 <span>{{ t.name }}</span>
+                {% if not t.is_unlocked and t.price %}
+                <span style="font-size: 0.72rem; color: var(--yellow); font-weight: 700; background: rgba(251, 191, 36, 0.1); padding: 1px 6px; border-radius: 4px; border: 1px solid rgba(251, 191, 36, 0.2); margin-left: 6px;">🪙 {{ t.price }}</span>
+                {% endif %}
+                {% if t.is_unlocked and t.price and profile.theme != t.id %}
+                <span style="font-size: 0.72rem; color: var(--green); font-weight: 700; background: rgba(76, 175, 130, 0.1); padding: 1px 6px; border-radius: 4px; border: 1px solid rgba(76, 175, 130, 0.2); margin-left: 6px;">已擁有</span>
+                {% endif %}
                 {% if profile.theme == t.id %}
-                <span style="font-size: 0.72rem; color: var(--green); font-weight: 700; background: rgba(76, 175, 130, 0.1); padding: 1px 6px; border-radius: 4px; border: 1px solid rgba(76, 175, 130, 0.2);">當前套用</span>
+                <span style="font-size: 0.72rem; color: var(--green); font-weight: 700; background: rgba(76, 175, 130, 0.1); padding: 1px 6px; border-radius: 4px; border: 1px solid rgba(76, 175, 130, 0.2); margin-left: 6px;">當前套用</span>
                 {% endif %}
               </div>
               <div class="theme-desc">{{ t.desc }}</div>
@@ -1871,9 +1894,12 @@
       const csrfToken = csrfInput ? csrfInput.value : '';
       
       const originalTheme = document.body.getAttribute('data-theme') || 'deep-space';
+      const originalThemeStyle = document.body.getAttribute('data-theme-style') || 'dark';
 
       // 樂觀 UI 更新：立刻在 0ms 切換背景主題與圖標
       document.body.setAttribute('data-theme', themeId);
+      const isLight = ['light-mode', 'candy'].includes(themeId);
+      document.body.setAttribute('data-theme-style', isLight ? 'light' : 'dark');
       updateSidebarIcons(themeId);
 
       const fd = new FormData();
@@ -1894,12 +1920,14 @@
           window.showToast(d.message || '套用失敗', 'error');
           // 失敗時回滾主題與圖標
           document.body.setAttribute('data-theme', originalTheme);
+          document.body.setAttribute('data-theme-style', originalThemeStyle);
           updateSidebarIcons(originalTheme);
         }
       } catch (e) {
         window.showToast('無法與伺服器連線', 'error');
         // 失敗時回滾主題與圖標
         document.body.setAttribute('data-theme', originalTheme);
+        document.body.setAttribute('data-theme-style', originalThemeStyle);
         updateSidebarIcons(originalTheme);
       } finally {
         isSwitchingTheme = false;

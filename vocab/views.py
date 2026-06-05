@@ -887,9 +887,24 @@ def category_detail_view(request, category_id):
     """
     from words.models import Category
     from django.core.paginator import Paginator
+    from django.db.models import Q
     
     category = get_object_or_404(Category, pk=category_id)
-    words = category.words.prefetch_related('senses', 'phonetics').order_by('text')
+    words = category.words.prefetch_related('senses', 'phonetics')
+    
+    query = request.GET.get('q', '').strip()
+    current_letter = request.GET.get('letter', '').strip().upper()
+    
+    if query:
+        words = words.filter(
+            Q(text__icontains=query) |
+            Q(senses__translation__icontains=query)
+        )
+        
+    if current_letter and len(current_letter) == 1 and current_letter.isalpha():
+        words = words.filter(text__istartswith=current_letter)
+        
+    words = words.distinct().order_by('text')
     
     user_word_ids = set(
         UserVocab.objects.filter(user=request.user, word__isnull=False)
@@ -908,9 +923,14 @@ def category_detail_view(request, category_id):
     added_count = UserVocab.objects.filter(user=request.user, word__in=words).count()
     total_count = words.count()
     
+    alphabet = [chr(i) for i in range(ord('A'), ord('Z') + 1)]
+    
     return render(request, 'vocab/category_detail.html', {
         'category': category,
         'page_obj': page_obj,
+        'query': query,
+        'current_letter': current_letter,
+        'alphabet': alphabet,
         'user_word_ids': user_word_ids,
         'total_count': total_count,
         'added_count': added_count,
@@ -1439,7 +1459,7 @@ def settings_view(request):
         # 金幣商店專屬主題
         {
             'id': 'arcade',
-            'name': '復古電玩城 🪙500',
+            'name': '復古電玩城',
             'desc': '極黑背景配上吃豆人霓虹黃與青藍，充滿街機復古風。',
             'req_desc': '🪙 500 金幣購買解鎖',
             'is_unlocked': 'theme:arcade' in unlocked_set,
@@ -1448,7 +1468,7 @@ def settings_view(request):
         },
         {
             'id': 'forest',
-            'name': '魔法森林 🪙350',
+            'name': '魔法森林',
             'desc': '深林翠綠底色配上點點微光，帶有神祕禪意。',
             'req_desc': '🪙 350 金幣購買解鎖',
             'is_unlocked': 'theme:forest' in unlocked_set,
@@ -1457,7 +1477,7 @@ def settings_view(request):
         },
         {
             'id': 'deep-sea',
-            'name': '深海幽光 🪙400',
+            'name': '深海幽光',
             'desc': '幽暗深邃的海底深藍背景配海星天藍微光。',
             'req_desc': '🪙 400 金幣購買解鎖',
             'is_unlocked': 'theme:deep-sea' in unlocked_set,
@@ -1466,7 +1486,7 @@ def settings_view(request):
         },
         {
             'id': 'candy',
-            'name': '甜蜜像素 🪙300',
+            'name': '甜蜜像素',
             'desc': '溫柔粉紫馬卡龍像素主題，可愛童趣。',
             'req_desc': '🪙 300 金幣購買解鎖',
             'is_unlocked': 'theme:candy' in unlocked_set,

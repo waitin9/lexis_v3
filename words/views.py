@@ -10,10 +10,12 @@ from vocab.models import UserVocab
 def word_list(request):
     """官方字庫瀏覽頁，支援搜尋與篩選"""
     query = request.GET.get('q', '').strip()
+    current_letter = request.GET.get('letter', '').strip().upper()
+
+    words = Word.objects.prefetch_related('senses', 'phonetics')
 
     if query:
         # 有搜尋條件時，檢索範圍為包含未分類的所有單字，確保搜尋功能完整性
-        words = Word.objects.prefetch_related('senses', 'phonetics')
         query_lower = query.lower().strip()
         import re
         if re.match(r'^[a-z]+$', query_lower):
@@ -34,10 +36,15 @@ def word_list(request):
         words = words.filter(
             Q(text__icontains=query) |
             Q(senses__translation__icontains=query)
-        ).distinct()
-    else:
+        )
+
+    # A~Z 篩選
+    if current_letter and len(current_letter) == 1 and current_letter.isalpha():
+        words = words.filter(text__istartswith=current_letter)
+
+    if not query:
         # 無搜尋條件時，只顯示具有分類的單字（排除測試用未分類字），確保數量與字庫大廳、挑戰中心一致（1758 字）
-        words = Word.objects.filter(categories__isnull=False).prefetch_related('senses', 'phonetics')
+        words = words.filter(categories__isnull=False)
 
     # 標記哪些已在使用者字庫中
     user_word_ids = set(
@@ -45,7 +52,9 @@ def word_list(request):
         .values_list('word_id', flat=True)
     )
 
-    words = words.order_by('text')
+    words = words.distinct().order_by('text')
+
+    alphabet = [chr(i) for i in range(ord('A'), ord('Z') + 1)]
 
     # 使用 Paginator 分頁，每頁 30 字，避免渲染卡頓
     from django.core.paginator import Paginator
@@ -61,6 +70,8 @@ def word_list(request):
     return render(request, 'words/word_list.html', {
         'page_obj': page_obj,
         'query': query,
+        'current_letter': current_letter,
+        'alphabet': alphabet,
         'user_word_ids': user_word_ids,
         'total_count': words.count(),
         'profile': profile,

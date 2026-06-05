@@ -141,7 +141,7 @@
     }
   </style>
 </head>
-<body data-theme="{{ user_theme|default:'deep-space' }}">
+<body data-theme="{{ user_theme|default:'deep-space' }}" data-theme-style="{% if user_theme == 'light-mode' or user_theme == 'candy' %}light{% else %}dark{% endif %}">
   <!-- 飄浮光暈與星光背景 (data-turbo-permanent 確保跨頁面切換時動畫不中斷、不重置) -->
   <div id="orb-permanent-1" class="orb orb-1" data-turbo-permanent></div>
   <div id="orb-permanent-2" class="orb orb-2" data-turbo-permanent></div>
@@ -157,7 +157,7 @@
     
     {% if user.is_authenticated %}
     <form action="{% url 'words:list' %}" method="get" class="global-search-form" style="flex: 1; max-width: 400px; margin: 0 20px;">
-      <input type="text" name="q" placeholder="🔍 搜尋或加入新單字..." class="form-control" style="border-radius: 20px; padding: 6px 16px; font-size: 0.9rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff;" autocomplete="off" />
+      <input type="text" name="q" placeholder="🔍 搜尋或加入新單字..." class="form-control search-input-global" autocomplete="off" />
     </form>
     {% endif %}
 
@@ -257,8 +257,8 @@
 " onclick="if(event.target===this)closeWordModal()">
   <div id="wqv-modal" class="theme-modal {% if user_profile and user_profile.card_border_style != 'default' %}card-border-{{ user_profile.card_border_style }}{% endif %}" style="
     background:var(--card-face-bg, var(--bg-card)); border:1px solid var(--card-border, var(--border));
-    border-radius:var(--radius-lg, 18px); width:100%; max-width:540px;
-    max-height:82vh; display:flex; flex-direction:column;
+    border-radius:var(--radius-lg, 18px); width:100%; max-width:680px;
+    max-height:86vh; display:flex; flex-direction:column;
     box-shadow:var(--card-shadow, 0 24px 60px rgba(0,0,0,0.7));
     backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
     animation:wqvIn 0.22s cubic-bezier(0.34,1.56,0.64,1);
@@ -267,11 +267,11 @@
     <div style="padding:22px 24px 0; flex-shrink:0;">
       <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:4px;">
         <div style="display:flex; align-items:center; flex-wrap:wrap; gap:4px;">
-          <span id="wqv-word" style="font-size:1.9rem; font-weight:800; letter-spacing:-0.04em; color:var(--text-primary); line-height:1.2;"></span>
-          <span id="wqv-phonetic" style="font-family:var(--font-mono); font-size:1rem; color:var(--text-secondary); margin-left:4px; vertical-align:middle;"></span>
-          <div style="display:inline-flex; align-items:center; flex-wrap:nowrap; gap:4px; margin-left:2px;">
-            <button id="wqv-speak-us" class="btn btn-ghost btn-sm" style="display:none; padding: 2px 6px; font-size: 0.72rem; vertical-align:middle; height:24px; min-height:auto; border-color:rgba(255,255,255,0.1); background:rgba(255,255,255,0.02);" title="美式發音">US 🔊</button>
-            <button id="wqv-speak-uk" class="btn btn-ghost btn-sm" style="display:none; padding: 2px 6px; font-size: 0.72rem; vertical-align:middle; height:24px; min-height:auto; border-color:rgba(255,255,255,0.1); background:rgba(255,255,255,0.02);" title="英式發音">UK 🔊</button>
+          <span id="wqv-word" style="font-size:2.4rem; font-weight:800; letter-spacing:-0.04em; color:var(--text-primary); line-height:1.2;"></span>
+          <span id="wqv-phonetic" style="font-family:var(--font-mono); font-size:1.2rem; color:var(--text-secondary); margin-left:8px; vertical-align:middle;"></span>
+          <div style="display:inline-flex; align-items:center; flex-wrap:nowrap; gap:6px; margin-left:8px;">
+            <button id="wqv-speak-us" class="btn btn-ghost btn-sm" style="display:none; padding: 4px 10px; font-size: 0.85rem; vertical-align:middle; height:30px; min-height:auto; border-color:rgba(255,255,255,0.1); background:rgba(255,255,255,0.02);" title="美式發音">US 🔊</button>
+            <button id="wqv-speak-uk" class="btn btn-ghost btn-sm" style="display:none; padding: 4px 10px; font-size: 0.85rem; vertical-align:middle; height:30px; min-height:auto; border-color:rgba(255,255,255,0.1); background:rgba(255,255,255,0.02);" title="英式發音">UK 🔊</button>
           </div>
         </div>
         <div style="display:flex; align-items:center; gap:12px; flex-shrink:0;">
@@ -307,22 +307,22 @@
 .wqv-sense:last-child { border-bottom:none; }
 /* .wqv-pos styling removed to use unified .pos-badge */
 .wqv-translation {
-  font-size:1.05rem; font-weight:600; color:var(--text-primary);
-  margin-bottom:5px; line-height:1.4;
+  font-size:1.25rem; font-weight:600; color:var(--text-primary);
+  margin-bottom:6px; line-height:1.4;
 }
 .wqv-definition {
-  font-size:0.82rem; color:var(--text-secondary);
+  font-size:0.95rem; color:var(--text-secondary);
   line-height:1.55; margin-bottom:8px;
 }
 .wqv-example {
-  border-left:2px solid var(--accent); padding:8px 12px;
+  border-left:2px solid var(--accent); padding:10px 14px;
   border-radius:0 var(--radius-sm, 6px) var(--radius-sm, 6px) 0; background:var(--bg-hover, rgba(255,255,255,0.025));
-  font-size:0.8rem; font-style:italic; color:var(--text-secondary); line-height:1.5;
+  font-size:0.92rem; font-style:italic; color:var(--text-secondary); line-height:1.5;
 }
-.wqv-example-tr { font-style:normal; color:var(--text-muted); font-size:0.75rem; margin-top:3px; }
+.wqv-example-tr { font-style:normal; color:var(--text-muted); font-size:0.88rem; margin-top:4px; }
 .wqv-btn {
-  display:inline-flex; align-items:center; gap:6px;
-  padding:5px 12px; border-radius:var(--radius-sm, 6px); font-size:0.75rem;
+  display:inline-flex; align-items:center; gap:8px;
+  padding:7px 16px; border-radius:var(--radius-sm, 6px); font-size:0.88rem;
   font-weight:600; cursor:pointer; border:1px solid;
   transition:all 0.15s ease; text-decoration:none;
   line-height:1;
@@ -428,17 +428,17 @@
       familyRow.innerHTML = '';
       if (d.family && d.family.length > 0) {
         const label = document.createElement('span');
-        label.style = "font-size:0.75rem; color:var(--text-muted); font-weight:600; margin-right:4px;";
+        label.style = "font-size:0.88rem; color:var(--text-muted); font-weight:600; margin-right:6px;";
         label.innerText = "延伸字族：";
         familyRow.appendChild(label);
 
         d.family.forEach(f => {
           const tag = document.createElement('span');
           tag.className = "wqv-family-tag";
-          tag.style = "cursor:pointer; font-size:0.75rem; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); padding:3px 10px; border-radius:12px; display:inline-flex; align-items:center; gap:5px; color:var(--text-secondary); transition:all 0.15s ease;";
+          tag.style = "cursor:pointer; font-size:0.88rem; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); padding:4px 12px; border-radius:12px; display:inline-flex; align-items:center; gap:6px; color:var(--text-secondary); transition:all 0.15s ease;";
           let badgeHtml = '';
           if (f.pos_display) {
-            badgeHtml = `<span class="pos-badge pos-${f.pos_class}" style="font-size:0.6rem; padding:0 4px; margin-bottom:0; height:14px; line-height:14px; border:none; background:rgba(255,255,255,0.05);">${f.pos_display}</span>`;
+            badgeHtml = `<span class="pos-badge pos-${f.pos_class}" style="font-size:0.72rem; padding:0 6px; margin-bottom:0; height:18px; line-height:18px; border:none; background:rgba(255,255,255,0.05);">${f.pos_display}</span>`;
           }
           tag.innerHTML = `${badgeHtml} <strong>${f.text}</strong>`;
           tag.onclick = () => window.openWordModal(f.id);
