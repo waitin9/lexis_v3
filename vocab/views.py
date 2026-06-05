@@ -1390,11 +1390,19 @@ def settings_view(request):
     themes = [
         {
             'id': 'deep-space',
-            'name': '深空星海 (預設)',
+            'name': '經典暗色系 (預設)',
             'desc': '深藍黑背景配霓虹紫光暈，簡潔專注。',
             'req_desc': '預設解鎖',
             'is_unlocked': True,
             'color': '#6C63FF',
+        },
+        {
+            'id': 'light-mode',
+            'name': '雅緻淺色系 (預設)',
+            'desc': '明亮清爽的白色背景配優雅紫，適合白天學習。',
+            'req_desc': '預設解鎖',
+            'is_unlocked': True,
+            'color': '#E0E0E0',
         },
         {
             'id': 'aurora',
@@ -1466,6 +1474,17 @@ def settings_view(request):
             'price': 300,
         },
     ]
+
+    # 根據解鎖狀態與金幣充足程度排序 (已解鎖 > 金幣足夠可購買 > 買不起或條件鎖定)
+    def get_theme_sort_key(t):
+        if t['is_unlocked']:
+            return 0
+        price = t.get('price')
+        if price is not None and profile.coins >= price:
+            return 1
+        return 2
+
+    themes.sort(key=get_theme_sort_key)
 
     if request.method == 'POST':
         # 1. 處理主題變更

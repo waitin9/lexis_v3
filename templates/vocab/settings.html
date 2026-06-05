@@ -1,4 +1,4 @@
-﻿{% extends 'base.html' %}
+{% extends 'base.html' %}
 {% load static %}
 {% block title %}設定中心{% endblock %}
 
@@ -17,7 +17,7 @@
   .settings-sidebar {
     width: 220px;
     flex-shrink: 0;
-    background: rgba(22, 22, 26, 0.45);
+    background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     padding: 20px 12px;
@@ -98,7 +98,7 @@
 
   .settings-pane {
     display: none;
-    background: rgba(22, 22, 26, 0.7);
+    background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     padding: 30px;
@@ -260,6 +260,9 @@
 
   .preview-deep-space { background: #121216; }
   .preview-deep-space::before { background: #6C63FF; top: -8px; left: -8px; }
+
+  .preview-light-mode { background: #ffffff; border: 1px solid #ddd; }
+  .preview-light-mode::before { background: #6C63FF; top: -8px; left: -8px; }
 
   .preview-aurora { background: #0d1e13; }
   .preview-aurora::before { background: #4CAF50; top: -8px; right: -8px; }
@@ -1471,7 +1474,7 @@
   align-items:center; justify-content:center; padding:20px;
 ">
   <div class="theme-modal" style="
-    background:rgba(22, 22, 26, 0.95); border:1px solid rgba(255, 255, 255, 0.1);
+    background: var(--bg-card); border: 1px solid var(--border);
     border-radius:18px; width:100%; max-width:400px;
     padding: 25px; box-shadow: 0 20px 50px rgba(0,0,0,0.8);
     text-align: center;
@@ -1640,8 +1643,6 @@
         const d = await resp.json();
         if (d.success) {
           window.showToast(d.message, 'success');
-          // 即時更新所有按鈕與餘額顯示！
-          updateAllPurchaseButtons(d.total_coins);
           
           const rightDiv = btn.parentElement;
           if (rightDiv) {
@@ -1663,6 +1664,9 @@
             const lockHint = card.querySelector('.theme-lock-hint');
             if (lockHint) lockHint.remove();
           }
+          
+          // 即時更新其餘所有按鈕與餘額顯示！
+          updateAllPurchaseButtons(d.total_coins);
         } else {
           window.showToast(d.message, 'error');
           btn.disabled = false;
